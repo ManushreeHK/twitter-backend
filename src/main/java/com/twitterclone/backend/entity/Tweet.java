@@ -1,10 +1,10 @@
 package com.twitterclone.backend.entity;
 
-import jakarta.persistence.*;
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import jakarta.persistence.*;
 
 @Entity
-@Table(name = "tweet")
+@Table(name = "tweets")
 public class Tweet {
 
     @Id
@@ -13,11 +13,13 @@ public class Tweet {
 
     private String content;
 
-    @ManyToOne
+    // ✅ Many tweets belong to one user
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
-    @JsonBackReference
+    @JsonBackReference // Prevent circular reference with User
     private User user;
 
+    // ✅ Constructors
     public Tweet() {}
 
     public Tweet(String content, User user) {
@@ -25,13 +27,16 @@ public class Tweet {
         this.user = user;
     }
 
-    // Getters and setters
+    // ✅ Getters and Setters
     public Long getId() { return id; }
+
     public void setId(Long id) { this.id = id; }
 
     public String getContent() { return content; }
+
     public void setContent(String content) { this.content = content; }
 
     public User getUser() { return user; }
+
     public void setUser(User user) { this.user = user; }
 }
